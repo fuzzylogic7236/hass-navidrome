@@ -1,0 +1,73 @@
+{
+  "entity": {
+    "sensor": {
+      "tracks": {
+        "default": "mdi:music-note"
+      },
+      "albums": {
+        "default": "mdi:album"
+      },
+      "artists": {
+        "default": "mdi:account-music"
+      },
+      "last_scan": {
+        "default": "mdi:clock-check-outline"
+      },
+      "scan_error": {
+        "default": "mdi:alert-circle-outline"
+      },
+      "version": {
+        "default": "mdi:information-outline"
+      },
+      "active_listeners": {
+        "default": "mdi:account-group"
+      },
+      "sessions": {
+        "default": "mdi:headphones"
+      },
+      "listener": {
+        "default": "mdi:music-circle"
+      }
+    },
+    "button": {
+      "scan_library": {
+        "default": "mdi:folder-refresh"
+      }
+    }
+  },
+  "services": {
+    "get_album": {
+      "service": "mdi:album"
+    },
+    "get_playlists": {
+      "service": "mdi:playlist-music-outline"
+    },
+    "get_random_song": {
+      "service": "mdi:shuffle"
+    },
+    "get_random_album": {
+      "service": "mdi:album"
+    },
+    "get_similar_songs": {
+      "service": "mdi:music-note-plus"
+    },
+    "get_recently_added": {
+      "service": "mdi:clock-outline"
+    },
+    "get_unplayed_albums": {
+      "service": "mdi:disc"
+    },
+    "get_favorites": {
+      "service": "mdi:heart"
+    },
+    "get_playlist": {
+      "service": "mdi:playlist-music"
+    },
+    "get_lyrics": {
+      "service": "mdi:text"
+    },
+    "search": {
+      "service": "mdi:magnify"
+    }
+  }
+}

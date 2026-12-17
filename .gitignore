@@ -1,0 +1,31 @@
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+dist/
+*.py[cod]
+
+# Local configuration, logs and exports
+.env
+.env.*
+.storage/
+.cloud/
+secrets.yaml
+configuration.yaml
+*.log
+*.db
+*.db-*
+*.zip
+*.tar
+*.tar.gz
+
+# Certificate material and keys
+*.pem
+*.key
+*.crt
+*.cer
+*.der
+*.csr
+*.p12
+*.pfx
+*.pub

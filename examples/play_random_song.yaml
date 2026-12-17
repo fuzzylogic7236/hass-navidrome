@@ -1,0 +1,32 @@
+alias: Play a random Navidrome song
+mode: single
+fields:
+  speaker:
+    name: Speaker
+    description: Select an existing Home Assistant player that can play media sources.
+    required: true
+    selector:
+      entity:
+        domain: media_player
+  genre:
+    name: Genre
+    description: Leave blank for the full library.
+    selector:
+      text:
+sequence:
+  - action: navidrome.get_random_song
+    data: >-
+      {% set selected = genre | default('', true) | trim %}
+      {{ {'genre': selected} if selected else {} }}
+    response_variable: selection
+  - if:
+      - condition: template
+        value_template: "{{ selection['items'] | length == 0 }}"
+    then:
+      - stop: No matching tracks
+  - action: media_player.play_media
+    target:
+      entity_id: "{{ speaker }}"
+    data:
+      media_content_id: "{{ selection['items'][0].media_content_id }}"
+      media_content_type: music

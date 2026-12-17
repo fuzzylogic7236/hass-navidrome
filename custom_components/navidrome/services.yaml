@@ -1,0 +1,164 @@
+get_random_song:
+  fields:
+    genre:
+      required: false
+      selector:
+        text:
+
+get_random_album:
+  fields: {}
+
+get_album:
+  fields:
+    album_id:
+      required: true
+      selector:
+        text:
+
+get_playlists:
+  fields:
+    limit:
+      required: false
+      default: 20
+      selector:
+        number:
+          min: 1
+          max: 100
+          mode: box
+          step: 1
+    offset:
+      required: false
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 1000000
+          mode: box
+          step: 1
+
+get_similar_songs:
+  fields:
+    song_id:
+      required: true
+      selector:
+        text:
+    limit:
+      required: false
+      default: 20
+      selector:
+        number:
+          min: 1
+          max: 100
+          mode: box
+          step: 1
+
+get_recently_added:
+  fields:
+    limit:
+      required: false
+      default: 20
+      selector:
+        number:
+          min: 1
+          max: 100
+          mode: box
+          step: 1
+    offset:
+      required: false
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 1000000
+          mode: box
+          step: 1
+
+get_unplayed_albums:
+  fields:
+    limit:
+      required: false
+      default: 20
+      selector:
+        number:
+          min: 1
+          max: 100
+          mode: box
+          step: 1
+    offset:
+      required: false
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 1000000
+          mode: box
+          step: 1
+
+get_favorites:
+  fields:
+    limit:
+      required: false
+      default: 20
+      selector:
+        number:
+          min: 1
+          max: 100
+          mode: box
+          step: 1
+    offset:
+      required: false
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 1000000
+          mode: box
+          step: 1
+
+get_playlist:
+  fields:
+    playlist_id:
+      required: true
+      selector:
+        text:
+    limit:
+      required: false
+      default: 20
+      selector:
+        number:
+          min: 1
+          max: 100
+          mode: box
+          step: 1
+    offset:
+      required: false
+      default: 0
+      selector:
+        number:
+          min: 0
+          max: 1000000
+          mode: box
+          step: 1
+
+get_lyrics:
+  fields:
+    song_id:
+      required: true
+      selector:
+        text:
+
+search:
+  fields:
+    query:
+      required: true
+      selector:
+        text:
+    limit:
+      required: false
+      default: 20
+      selector:
+        number:
+          min: 1
+          max: 100
+          mode: box
+          step: 1

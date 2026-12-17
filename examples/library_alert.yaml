@@ -1,0 +1,19 @@
+alias: Navidrome library dropped by half
+mode: single
+triggers:
+  - trigger: event
+    event_type: navidrome_library_changed
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger.event.data.previous.tracks > 0 and
+         trigger.event.data.current.tracks * 2 <= trigger.event.data.previous.tracks }}
+actions:
+  - action: persistent_notification.create
+    data:
+      notification_id: navidrome_library_drop
+      title: Check the Navidrome music share
+      message: >-
+        Navidrome previously indexed {{ trigger.event.data.previous.tracks }} tracks
+        and now reports {{ trigger.event.data.current.tracks }}.
+        Check the NAS mount and scan status before rescanning.

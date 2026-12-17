@@ -1,0 +1,261 @@
+{
+  "title": "Navidrome",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Navidrome",
+        "description": "Use a dedicated Navidrome account. Everyone with access to Home Assistant media can browse this account’s library. Enter either its password or its API key.",
+        "data": {
+          "url": "Server URL",
+          "username": "Navidrome username",
+          "password": "Navidrome password",
+          "api_key": "API key",
+          "private_ca": "Use a private certificate authority"
+        },
+        "data_description": {
+          "url": "HTTPS base URL, without /app/ or /rest/.",
+          "api_key": "Only on servers that support API keys. Leave the password blank when using a key.",
+          "private_ca": "Use only the public root certificate in navidrome-ca.pem in your Home Assistant configuration folder."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sign in to Navidrome again",
+        "description": "Use a dedicated Navidrome account. Everyone with access to Home Assistant media can browse this account’s library. Enter either its password or its API key.",
+        "data": {
+          "url": "Server URL",
+          "username": "Navidrome username",
+          "password": "Navidrome password",
+          "api_key": "API key",
+          "private_ca": "Use a private certificate authority"
+        },
+        "data_description": {
+          "url": "HTTPS base URL, without /app/ or /rest/.",
+          "api_key": "Only on servers that support API keys. Leave the password blank when using a key.",
+          "private_ca": "Use only the public root certificate in navidrome-ca.pem in your Home Assistant configuration folder."
+        }
+      },
+      "reconfigure": {
+        "title": "Change the Navidrome connection",
+        "description": "Use a dedicated Navidrome account. Everyone with access to Home Assistant media can browse this account’s library. Enter either its password or its API key.",
+        "data": {
+          "url": "Server URL",
+          "username": "Navidrome username",
+          "password": "Navidrome password",
+          "api_key": "API key",
+          "private_ca": "Use a private certificate authority"
+        },
+        "data_description": {
+          "url": "HTTPS base URL, without /app/ or /rest/.",
+          "api_key": "Only on servers that support API keys. Leave the password blank when using a key.",
+          "private_ca": "Use only the public root certificate in navidrome-ca.pem in your Home Assistant configuration folder."
+        }
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Only one Navidrome server can be configured.",
+      "reauth_successful": "Navidrome authentication updated.",
+      "reconfigure_successful": "Navidrome connection updated."
+    },
+    "error": {
+      "invalid_url": "Use the HTTPS base URL with no credentials, query or fragment. Use Reconfigure to change servers.",
+      "invalid_auth": "Check the username and password or API key.",
+      "credentials": "Enter the username and exactly one password or API key.",
+      "ca": "Cannot load navidrome-ca.pem. Check the file location and PEM format.",
+      "tls": "Certificate verification failed. Check the hostname and whether the private root is required.",
+      "cannot_connect": "Unable to reach the Navidrome API. Check the server URL and network."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Listening privacy",
+        "description": "Leave this blank for counts only. Selected users’ listening details will appear in Home Assistant states and may be stored in history.",
+        "data": {
+          "listeners": "Usernames to show, separated by commas"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "tracks": {
+        "name": "Tracks"
+      },
+      "albums": {
+        "name": "Albums"
+      },
+      "artists": {
+        "name": "Artists"
+      },
+      "last_scan": {
+        "name": "Last scan"
+      },
+      "scan_error": {
+        "name": "Scan error"
+      },
+      "version": {
+        "name": "Version"
+      },
+      "active_listeners": {
+        "name": "Active listeners"
+      },
+      "sessions": {
+        "name": "Listening sessions"
+      },
+      "listener": {
+        "name": "Now playing for {username}"
+      }
+    },
+    "binary_sensor": {
+      "online": {
+        "name": "Online"
+      },
+      "scanning": {
+        "name": "Scanning"
+      }
+    },
+    "button": {
+      "scan_library": {
+        "name": "Scan library"
+      }
+    }
+  },
+  "services": {
+    "get_album": {
+      "name": "Get album",
+      "description": "Return the tracks on an album in their original order.",
+      "fields": {
+        "album_id": {
+          "name": "Album ID",
+          "description": "The ID from an album result or album-added event."
+        }
+      }
+    },
+    "get_playlists": {
+      "name": "List playlists",
+      "description": "List visible playlists and the IDs you can use to get their tracks.",
+      "fields": {
+        "limit": {
+          "name": "Limit",
+          "description": "Maximum number of playlists to return."
+        },
+        "offset": {
+          "name": "Offset",
+          "description": "Number of playlists to skip."
+        }
+      }
+    },
+    "get_random_song": {
+      "name": "Get a random song",
+      "description": "Return one playable track, optionally from a genre.",
+      "fields": {
+        "genre": {
+          "name": "Genre",
+          "description": "Filter by exact genre, such as Jazz."
+        }
+      }
+    },
+    "get_random_album": {
+      "name": "Get a random album",
+      "description": "Return one album and its tracks in album order."
+    },
+    "get_similar_songs": {
+      "name": "Get similar songs",
+      "description": "Find tracks related to a song in this library.",
+      "fields": {
+        "song_id": {
+          "name": "Song ID",
+          "description": "Navidrome ID from a track result."
+        },
+        "limit": {
+          "name": "Limit",
+          "description": "Maximum items per result type, from 1 to 100."
+        }
+      }
+    },
+    "get_recently_added": {
+      "name": "Get recently added albums",
+      "description": "List albums in the order they were added, newest first.",
+      "fields": {
+        "limit": {
+          "name": "Limit",
+          "description": "Maximum items per result type, from 1 to 100."
+        },
+        "offset": {
+          "name": "Offset",
+          "description": "Number of results to skip."
+        }
+      }
+    },
+    "get_unplayed_albums": {
+      "name": "Get unplayed albums",
+      "description": "Find albums with no plays for the configured account in the latest catalog snapshot.",
+      "fields": {
+        "limit": {
+          "name": "Limit",
+          "description": "Maximum items per result type, from 1 to 100."
+        },
+        "offset": {
+          "name": "Offset",
+          "description": "Number of results to skip."
+        }
+      }
+    },
+    "get_favorites": {
+      "name": "Get favorites",
+      "description": "List the account’s starred artists, albums and songs.",
+      "fields": {
+        "limit": {
+          "name": "Limit",
+          "description": "Maximum items per result type, from 1 to 100."
+        },
+        "offset": {
+          "name": "Offset",
+          "description": "Number of results to skip."
+        }
+      }
+    },
+    "get_playlist": {
+      "name": "Get playlist",
+      "description": "Return the tracks of a playlist in saved order.",
+      "fields": {
+        "playlist_id": {
+          "name": "Playlist ID",
+          "description": "Navidrome playlist ID."
+        },
+        "limit": {
+          "name": "Limit",
+          "description": "Maximum items per result type, from 1 to 100."
+        },
+        "offset": {
+          "name": "Offset",
+          "description": "Number of results to skip."
+        }
+      }
+    },
+    "get_lyrics": {
+      "name": "Get lyrics",
+      "description": "Read lyrics stored for a song, when available.",
+      "fields": {
+        "song_id": {
+          "name": "Song ID",
+          "description": "Navidrome ID from a track result."
+        }
+      }
+    },
+    "search": {
+      "name": "Search library",
+      "description": "Search across artists, albums and tracks.",
+      "fields": {
+        "query": {
+          "name": "Search text",
+          "description": "Artist, album or track title."
+        },
+        "limit": {
+          "name": "Limit",
+          "description": "Maximum items per result type, from 1 to 100."
+        }
+      }
+    }
+  }
+}

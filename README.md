@@ -11,11 +11,20 @@ Use Home Assistant **2026.12.0 or later**. Version 1 supports one Navidrome serv
 1. Choose one installation method.
    - **HACS** — In HACS, open the three-dot menu, select **Custom repositories**, paste this repository’s GitHub URL and select **Integration**. Add the repository and download **Navidrome Library**.
    - **Manual** — Download the source ZIP from **Code → Download ZIP** and extract it. Copy only `custom_components/navidrome` into the Home Assistant configuration directory, usually `/config`, preserving your other components. Check that `/config/custom_components/navidrome/manifest.json` exists.
-2. For a server with a private certificate, put its verified public root PEM at `/config/navidrome-ca.pem`. The public repository includes no certificates. Check any existing file before replacing it. Keep private keys out of Home Assistant.
-3. Restart Home Assistant. Open **Settings → Devices & services → Add integration → Navidrome**.
-4. Enter the HTTPS server URL without `/app/` or `/rest/`, for example `https://music.home.example`. Preserve a configured base path. Enter a **Navidrome** username and either its password or its API key. Older releases such as 0.54.4 use the password option. A NAS or Home Assistant password will not work here.
-5. Turn on **Use a private certificate authority** only for the private PEM installed in step 2. This scopes trust to the Navidrome client. Other connections use the Home Assistant default trust configuration. Both paths check hostname and chain.
-6. Go to **Media → Navidrome**, browse or search, then pick a track. Select **Web browser** first to check the source before testing speakers.
+2. Restart Home Assistant. Open **Settings → Devices & services → Add integration → Navidrome**.
+3. Enter the HTTPS server URL without `/app/` or `/rest/`, for example `https://music.home.example`. Preserve a configured base path. Enter a **Navidrome** username and either its password or its API key. Older releases such as 0.54.4 use the password option. A NAS or Home Assistant password will not work here.
+4. For a private certificate authority, select its **public root certificate** in **CA certificate**. Leave the field empty if Home Assistant already trusts the server. Submit the form.
+5. Go to **Media → Navidrome**, browse or search, then pick a track. Select **Web browser** first to check the source before testing speakers.
+
+### Private certificates
+
+Home Assistant connects to Navidrome independently of your browser. If your home network has a private CA, Home Assistant may need its public root even when your browser already trusts the site. Verify the root with the administrator of your CA. Choose one PEM or DER certificate (`.pem`, `.crt`, `.cer` or `.der`, up to 64 KiB). Never upload a private key or a server certificate.
+
+The upload applies automatically. The integration checks the certificate, verifies HTTPS and tests your login before saving the public certificate in the Navidrome config entry. It keeps hostname verification enabled and limits trust to this client. The repository and public downloads contain no certificates.
+
+- **Upgrade from v1.0.0** — Existing installations can keep using `/config/navidrome-ca.pem`. If the file is present during a new setup, select **Reuse existing private CA** to use it.
+- **Replace a certificate** — Choose **Reconfigure**, enter your login and select the new root. A new upload takes precedence over a saved certificate or a manual file. Renewing the server certificate under the same trusted CA usually requires no action.
+- **Return to default trust** — Leave the upload empty and clear **Reuse existing private CA**. The change takes effect only after the server verifies successfully.
 
 ## Playback and access
 
@@ -68,7 +77,7 @@ The baseline is in memory. Changes that occur while Home Assistant is stopped ar
 
 ## Troubleshooting and removal
 
-If connection setup fails, check DNS and HTTPS from the Home Assistant host, including the private root and the server name. Verify Navidrome has indexed music and the account can see it. For a working browser but silent speakers, check speaker access to Home Assistant, player media-source support and the audio format. Use **Reconfigure** after changing the hostname or login. Reload after replacing the public root.
+If connection setup fails, check DNS and HTTPS from the Home Assistant host, including the private root and the server name. Verify Navidrome has indexed music and the account can see it. For a working browser but silent speakers, check speaker access to Home Assistant, player media-source support and the audio format. Use **Reconfigure** after changing the hostname or login. If using a manual CA file, reload the integration after replacing the file.
 
 To uninstall, remove the Navidrome config entry, remove the integration through HACS or delete only `custom_components/navidrome`, and restart Home Assistant. Remove the optional CA file only if unused. Navidrome, its music files and existing player integrations are independent of this component.
 

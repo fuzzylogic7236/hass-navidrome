@@ -10,12 +10,14 @@
           "username": "Navidrome username",
           "password": "Navidrome password",
           "api_key": "API key",
-          "private_ca": "Use a private certificate authority"
+          "ca_upload": "CA certificate",
+          "private_ca": "Reuse existing private CA"
         },
         "data_description": {
           "url": "HTTPS base URL, without /app/ or /rest/.",
           "api_key": "Only on servers that support API keys. Leave the password blank when using a key.",
-          "private_ca": "Use only the public root certificate in navidrome-ca.pem in your Home Assistant configuration folder."
+          "ca_upload": "Optional. Upload one public CA certificate (.pem, .crt, .cer or .der) to verify this server. A new upload takes precedence. Never upload a private key.",
+          "private_ca": "Use the uploaded certificate or the existing navidrome-ca.pem file. Clear this and leave the upload empty to return to default trust."
         }
       },
       "reauth_confirm": {
@@ -26,12 +28,14 @@
           "username": "Navidrome username",
           "password": "Navidrome password",
           "api_key": "API key",
-          "private_ca": "Use a private certificate authority"
+          "ca_upload": "CA certificate",
+          "private_ca": "Reuse existing private CA"
         },
         "data_description": {
           "url": "HTTPS base URL, without /app/ or /rest/.",
           "api_key": "Only on servers that support API keys. Leave the password blank when using a key.",
-          "private_ca": "Use only the public root certificate in navidrome-ca.pem in your Home Assistant configuration folder."
+          "ca_upload": "Optional. Upload one public CA certificate (.pem, .crt, .cer or .der) to verify this server. A new upload takes precedence. Never upload a private key.",
+          "private_ca": "Use the uploaded certificate or the existing navidrome-ca.pem file. Clear this and leave the upload empty to return to default trust."
         }
       },
       "reconfigure": {
@@ -42,12 +46,14 @@
           "username": "Navidrome username",
           "password": "Navidrome password",
           "api_key": "API key",
-          "private_ca": "Use a private certificate authority"
+          "ca_upload": "CA certificate",
+          "private_ca": "Reuse existing private CA"
         },
         "data_description": {
           "url": "HTTPS base URL, without /app/ or /rest/.",
           "api_key": "Only on servers that support API keys. Leave the password blank when using a key.",
-          "private_ca": "Use only the public root certificate in navidrome-ca.pem in your Home Assistant configuration folder."
+          "ca_upload": "Optional. Upload one public CA certificate (.pem, .crt, .cer or .der) to verify this server. A new upload takes precedence. Never upload a private key.",
+          "private_ca": "Use the uploaded certificate or the existing navidrome-ca.pem file. Clear this and leave the upload empty to return to default trust."
         }
       }
     },
@@ -60,8 +66,12 @@
       "invalid_url": "Use the HTTPS base URL with no credentials, query or fragment. Use Reconfigure to change servers.",
       "invalid_auth": "Check the username and password or API key.",
       "credentials": "Enter the username and exactly one password or API key.",
-      "ca": "Cannot load navidrome-ca.pem. Check the file location and PEM format.",
-      "tls": "Certificate verification failed. Check the hostname and whether the private root is required.",
+      "ca": "Cannot read the existing CA certificate. Upload the public CA certificate here or check navidrome-ca.pem in the Home Assistant configuration folder.",
+      "invalid_ca": "Choose one public CA certificate in PEM or DER format, up to 64 KiB. Files containing keys or multiple certificates cannot be used.",
+      "not_ca": "Choose the certificate authority’s public root certificate. This file is not a CA certificate.",
+      "ca_date": "The CA certificate is expired or not yet valid. Check the certificate and system clock.",
+      "upload_missing": "The upload is unavailable. Select the certificate file again.",
+      "tls": "Certificate verification failed. Check the server name and upload the correct public root if the server uses a private CA.",
       "cannot_connect": "Unable to reach the Navidrome API. Check the server URL and network."
     }
   },

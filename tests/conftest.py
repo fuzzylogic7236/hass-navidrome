@@ -41,7 +41,7 @@ ARTIST = {"name": "Orbit", "id": "ar-1"}
 AUDIO = b"ID3" + bytes(range(255)) * 1024
 
 
-def test_context(tmp_path):
+def make_certificate(*, ca=True, expired=False):
     key = ec.generate_private_key(ec.SECP256R1())
     name = x509.Name([x509.NameAttribute(NameOID.COMMON_NAME, "localhost")])
     now = datetime.now(UTC)
@@ -51,15 +51,20 @@ def test_context(tmp_path):
         .issuer_name(name)
         .public_key(key.public_key())
         .serial_number(x509.random_serial_number())
-        .not_valid_before(now - timedelta(minutes=1))
-        .not_valid_after(now + timedelta(hours=1))
-        .add_extension(x509.BasicConstraints(ca=True, path_length=None), critical=True)
+        .not_valid_before(now - timedelta(days=1))
+        .not_valid_after(now + timedelta(hours=-1 if expired else 1))
+        .add_extension(x509.BasicConstraints(ca=ca, path_length=None), critical=True)
         .add_extension(
             x509.SubjectAlternativeName([x509.IPAddress(ip_address("127.0.0.1"))]),
             critical=False,
         )
         .sign(key, hashes.SHA256())
     )
+    return crt, key
+
+
+def test_context(tmp_path):
+    crt, key = make_certificate()
     (tmp_path / CA_FILE).write_bytes(crt.public_bytes(serialization.Encoding.PEM))
     (tmp_path / "test.key").write_bytes(
         key.private_bytes(
